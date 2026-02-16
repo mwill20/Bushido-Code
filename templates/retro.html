@@ -1,0 +1,19 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h1>RETRO Recall Gate</h1>
+  <p><strong>Recall Concept:</strong> {{ kata.recall_concept }}</p>
+  <p>{{ kata.retro_prompt }}</p>
+  <p>Attempts: {{ retro_attempts }}</p>
+
+  <label for="retro-code">Write your code from memory:</label>
+  <textarea id="retro-code" class="code-input" rows="14"></textarea>
+
+  <div class="button-row">
+    <button class="button" type="button" onclick="submitRetro('{{ kata.id }}')">Submit</button>
+  </div>
+
+  <div id="retro-feedback" class="feedback feedback-idle">IDLE</div>
+</section>
+{% endblock %}

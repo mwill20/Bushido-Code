@@ -1,0 +1,37 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h1>{{ rep.kata.title }} | Rep {{ "%02d"|format(rep.rep_number) }}</h1>
+  <p><strong>Use Case:</strong> {{ rep.use_case }}</p>
+  <p><strong>Tier:</strong> {{ rep.tier }}</p>
+  <p><strong>Attempts:</strong> {{ attempts }}</p>
+
+  <div class="button-row">
+    <button class="button" type="button" onclick="openInVSCode('{{ rep_path|replace('\\', '\\\\') }}')">Open in VS Code</button>
+    <button class="button" type="button" onclick="evaluateRep('{{ rep.rep_id }}')">Evaluate</button>
+    {% if can_view_solution %}
+    <a class="button" href="/rep/{{ rep.rep_id }}/solution">View Solution</a>
+    {% else %}
+    <span class="button button-disabled">Solution locked until first attempt</span>
+    {% endif %}
+  </div>
+
+  {% if rep.rep_number >= 10 %}
+  <div class="button-row">
+    <button class="button" type="button" onclick="selfAssess('{{ rep.rep_id }}', true)">Self-Assess Pass</button>
+    <button class="button" type="button" onclick="selfAssess('{{ rep.rep_id }}', false)">Self-Assess Fail</button>
+  </div>
+  {% endif %}
+
+  <div id="feedback-panel" class="feedback feedback-idle" data-state="IDLE">IDLE</div>
+</section>
+
+{% if expected_output %}
+<section class="panel">
+  <h2>Expected Output</h2>
+  <pre class="code-block">{% for line in expected_output %}{{ line }}
+{% endfor %}</pre>
+</section>
+{% endif %}
+{% endblock %}

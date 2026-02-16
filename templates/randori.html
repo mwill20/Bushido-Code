@@ -1,0 +1,32 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h1>Randori Launcher</h1>
+  <form id="randori-form" onsubmit="startRandori(event)">
+    <label for="belts">Belt(s)</label>
+    <select id="belts" name="belts" multiple size="5">
+      {% for belt in belts %}
+      <option value="{{ belt.value }}">{{ belt.label }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="format">Format</label>
+    <select id="format" name="format">
+      <option value="single">Single</option>
+      <option value="circuit">Circuit</option>
+      <option value="cross_belt">Cross-Belt</option>
+      <option value="pressure">Pressure</option>
+    </select>
+
+    <label for="time_limit_seconds">Timer (seconds)</label>
+    <input id="time_limit_seconds" name="time_limit_seconds" type="number" value="900" min="60" step="30">
+
+    <div class="button-row">
+      <button class="button" type="submit">Start Randori</button>
+    </div>
+  </form>
+
+  <div id="randori-feedback" class="feedback feedback-idle">IDLE</div>
+</section>
+{% endblock %}

@@ -1,0 +1,56 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h1>{{ kata.title }}</h1>
+  <p><strong>Concept:</strong> {{ kata.concept_title }}</p>
+  <p><strong>RETRO:</strong> {{ 'Passed' if retro_passed else 'Required' }}</p>
+  <div class="button-row">
+    <a class="button" href="/kata/{{ kata.id }}/scroll">View Scroll</a>
+    {% if current_rep_path %}
+    <button class="button" type="button" onclick="openInVSCode('{{ current_rep_path|replace('\\', '\\\\') }}')">Open Current Rep in VS Code</button>
+    {% endif %}
+  </div>
+</section>
+
+<section class="panel scroll-grid">
+  <article class="scroll-panel">
+    <h2>🧠 Concept</h2>
+    <p>{{ kata.concept_explanation }}</p>
+  </article>
+  <article class="scroll-panel">
+    <h2>🛡️ Context</h2>
+    <p>{{ kata.security_context }}</p>
+  </article>
+  <article class="scroll-panel">
+    <h2>⚙️ Breakdown</h2>
+    <p>{{ kata.code_breakdown }}</p>
+  </article>
+</section>
+
+<section class="panel">
+  <h2>Reps</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Rep</th>
+        <th>Use Case</th>
+        <th>Tier</th>
+        <th>Status</th>
+        <th>Attempts</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rep_rows %}
+      <tr>
+        <td><a href="/rep/{{ row.rep_id }}">{{ row.rep_number }}</a></td>
+        <td>{{ row.use_case }}</td>
+        <td>{{ row.tier }}</td>
+        <td>{{ row.status|title }}</td>
+        <td>{{ row.attempts }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

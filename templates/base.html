@@ -1,0 +1,52 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberBushido Dojo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dojo.css') }}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-title">CyberBushido Dojo</span>
+      <span class="brand-subtitle">Discipline Through Repetition</span>
+    </div>
+    <div class="status">
+      <div class="status-item">
+        <span class="label">Current Belt</span>
+        <span class="value">{{ current_belt|title }}</span>
+      </div>
+      <div class="status-item">
+        <span class="label">Streak</span>
+        <span class="value">{{ streak }}</span>
+      </div>
+      <div class="status-item">
+        <span class="label">Stripes</span>
+        <span class="stripes" aria-label="Stripes earned">
+          {% for i in range(1, 5) %}
+          <span class="stripe {% if i <= stripes_earned %}active{% endif %}"></span>
+          {% endfor %}
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <a href="/">Home</a>
+    <a href="/belt/{{ current_belt }}">Current Belt</a>
+    <a href="/review">Review</a>
+    <a href="/randori">Randori</a>
+    <a href="/log">Log</a>
+    <a href="/stats">Stats</a>
+  </nav>
+
+  <main class="page-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="{{ url_for('static', filename='js/dojo.js') }}" defer></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,71 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<section class="panel" data-timer-seconds="{{ session.time_limit_seconds }}">
+  <h1>Randori Session</h1>
+  <p><strong>Session ID:</strong> {{ session.session_id }}</p>
+  <p><strong>Belt:</strong> {{ session.belt|title }}</p>
+  {% if session.belts %}
+  <p><strong>Belts:</strong> {{ session.belts|join(', ') }}</p>
+  {% endif %}
+  <p><strong>Format:</strong> {{ session.format }}</p>
+  <p><strong>Timer:</strong> <span id="randori-timer">--:--</span></p>
+
+  {% if current_rep %}
+  <p><strong>Current Rep:</strong> <a href="/rep/{{ current_rep }}">{{ current_rep }}</a></p>
+  <div class="button-row">
+    <button class="button" type="button" onclick="submitRandoriScore('{{ session.session_id }}', '{{ current_rep }}', 1)">★</button>
+    <button class="button" type="button" onclick="submitRandoriScore('{{ session.session_id }}', '{{ current_rep }}', 2)">★★</button>
+    <button class="button" type="button" onclick="submitRandoriScore('{{ session.session_id }}', '{{ current_rep }}', 3)">★★★</button>
+    <button class="button" type="button" onclick="submitRandoriScore('{{ session.session_id }}', '{{ current_rep }}', 4)">★★★★</button>
+    <button class="button" type="button" onclick="submitRandoriScore('{{ session.session_id }}', '{{ current_rep }}', 5)">★★★★★</button>
+  </div>
+  {% else %}
+  <p>Session complete.</p>
+  {% if session.scores %}
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Rep</th>
+        <th>Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for rep_id, stars in session.scores.items() %}
+      <tr>
+        <td><a href="/rep/{{ rep_id }}">{{ rep_id }}</a></td>
+        <td>{{ stars }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+  <p><strong>Final Score:</strong> {{ session.final_score if session.final_score is defined else 0 }}</p>
+  {% if session.graduation_passed %}
+  <p class="feedback feedback-pass">Belt graduation criteria met. Next belt unlocked.</p>
+  {% endif %}
+
+  <form class="mark-done-form" onsubmit="submitMarkDone(event)">
+    <input type="hidden" name="session_type" value="Randori">
+    <input type="hidden" name="belt" value="{{ session.belt }}">
+    <input type="hidden" name="kata" value="mixed">
+    <input type="hidden" name="rep" value="{{ session.reps|join(', ') }}">
+    <input type="hidden" name="outcome" value="Randori score {{ session.final_score if session.final_score is defined else 0 }}/5">
+
+    <label for="randori-notes">Reflection</label>
+    <textarea id="randori-notes" name="notes" rows="4"></textarea>
+
+    <label for="randori-next-action">Next Action</label>
+    <input id="randori-next-action" name="next_action" type="text">
+
+    <div class="button-row">
+      <button class="button" type="submit">Mark Done</button>
+      <a class="button" href="/log">View Log</a>
+    </div>
+    <div class="feedback feedback-idle mark-done-feedback">IDLE</div>
+  </form>
+  {% endif %}
+
+  <div id="randori-session-feedback" class="feedback feedback-idle">IDLE</div>
+</section>
+{% endblock %}

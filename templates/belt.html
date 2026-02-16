@@ -1,0 +1,44 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h1>{{ belt_display }}</h1>
+  <p class="principle"><strong>Governing Principle:</strong> {{ governing_principle }}</p>
+  <blockquote>{{ belt_quote }}</blockquote>
+  <div class="stripes">
+    {% for i in range(1, 5) %}
+    <span class="stripe {% if i <= stripes_earned %}active{% endif %}"></span>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Kata Progress</h2>
+  {% if kata_rows %}
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Kata</th>
+        <th>Concept</th>
+        <th>Reps</th>
+        <th>RETRO</th>
+        <th>State</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in kata_rows %}
+      <tr>
+        <td><a href="/kata/{{ row.id }}">{{ row.title }}</a></td>
+        <td>{{ row.concept_title }}</td>
+        <td>{{ row.rep_progress }}</td>
+        <td>{{ row.retro_status }}</td>
+        <td>{{ 'Complete' if row.completed else 'In Progress' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>This belt is currently locked and has no kata loaded yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

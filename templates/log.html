@@ -1,0 +1,82 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h1>Practice Log</h1>
+  {% if entries %}
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Timestamp</th>
+        <th>Session</th>
+        <th>Belt</th>
+        <th>Kata</th>
+        <th>Rep</th>
+        <th>Outcome</th>
+        <th>Notes</th>
+        <th>Next Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in entries %}
+      <tr>
+        <td>{{ row.timestamp }}</td>
+        <td>{{ row.session_type }}</td>
+        <td>{{ row.belt }}</td>
+        <td>{{ row.kata }}</td>
+        <td>{{ row.rep }}</td>
+        <td>{{ row.outcome }}</td>
+        <td>{{ row.notes }}</td>
+        <td>{{ row.next_action }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No sessions logged yet.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <h2>Mark Done</h2>
+  <form id="mark-done-form" onsubmit="submitMarkDone(event)">
+    <label for="session_type">Session Type</label>
+    <select id="session_type" name="session_type">
+      <option value="Weekday">Weekday</option>
+      <option value="Weekend">Weekend</option>
+      <option value="Randori">Randori</option>
+      <option value="Review">Review</option>
+    </select>
+
+    <label for="belt">Belt</label>
+    <input id="belt" name="belt" type="text" placeholder="white">
+
+    <label for="kata">Kata Worked</label>
+    <input id="kata" name="kata" type="text" placeholder="white_001">
+
+    <label for="rep">Rep</label>
+    <input id="rep" name="rep" type="text" placeholder="white_001_01">
+
+    <label for="outcome">Outcome</label>
+    <input id="outcome" name="outcome" type="text" placeholder="PASS">
+
+    <label for="notes">What Clicked / What Didn't</label>
+    <textarea id="notes" name="notes" rows="4"></textarea>
+
+    <label for="next_action">Next Action</label>
+    <input id="next_action" name="next_action" type="text">
+
+    <div class="button-row">
+      <button class="button" type="submit">Mark Done</button>
+    </div>
+    <div class="feedback feedback-idle mark-done-feedback">IDLE</div>
+  </form>
+
+  {% if log_content.strip() %}
+  <details>
+    <summary>Raw Markdown</summary>
+    <pre class="code-block">{{ log_content }}</pre>
+  </details>
+  {% endif %}
+</section>
+{% endblock %}

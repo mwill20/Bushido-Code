@@ -1,0 +1,30 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<section class="card-grid">
+  <article class="card">
+    <h2>Total Reps Completed</h2>
+    <p class="metric">{{ stats_data.total_reps_completed }}</p>
+  </article>
+  <article class="card">
+    <h2>Total Kata Completed</h2>
+    <p class="metric">{{ stats_data.total_kata_completed }}</p>
+  </article>
+  <article class="card">
+    <h2>Current Streak</h2>
+    <p class="metric">{{ stats_data.current_streak }}</p>
+  </article>
+  <article class="card">
+    <h2>Best Streak</h2>
+    <p class="metric">{{ stats_data.best_streak }}</p>
+  </article>
+  <article class="card">
+    <h2>Due Reviews</h2>
+    <p class="metric">{{ stats_data.due_reviews }}</p>
+  </article>
+  <article class="card">
+    <h2>Total Belts</h2>
+    <p class="metric">{{ stats_data.belt_count }}</p>
+  </article>
+</section>
+{% endblock %}

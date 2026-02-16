@@ -1,0 +1,23 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h1>Sensei's Scroll: {{ kata.title }}</h1>
+  <blockquote>{{ kata.scroll_quote }}</blockquote>
+</section>
+
+<section class="panel scroll-grid">
+  <article class="scroll-panel">
+    <h2>🧠 Concept</h2>
+    <p>{{ kata.concept_explanation }}</p>
+  </article>
+  <article class="scroll-panel">
+    <h2>🛡️ Context</h2>
+    <p>{{ kata.security_context }}</p>
+  </article>
+  <article class="scroll-panel">
+    <h2>⚙️ Breakdown</h2>
+    <p>{{ kata.code_breakdown }}</p>
+  </article>
+</section>
+{% endblock %}

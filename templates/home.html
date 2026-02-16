@@ -1,0 +1,26 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h1>Dojo is running</h1>
+  <p>White Belt training environment initialized and ready.</p>
+</section>
+
+<section class="card-grid belts-grid">
+  {% for belt in belt_cards %}
+  <a class="card belt-card" href="/belt/{{ belt.name }}">
+    <div class="card-title-row">
+      <h2>{{ belt.display_name }}</h2>
+      <span class="status-pill status-{{ belt.status }}">{{ belt.status.replace('_', ' ')|title }}</span>
+    </div>
+    <p>Kata: {{ belt.kata_count }}</p>
+    <p>Completion: {{ belt.completion_percent }}%</p>
+    <div class="stripes">
+      {% for i in range(1, 5) %}
+      <span class="stripe {% if i <= belt.stripes %}active{% endif %}"></span>
+      {% endfor %}
+    </div>
+  </a>
+  {% endfor %}
+</section>
+{% endblock %}

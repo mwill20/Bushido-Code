@@ -1,0 +1,36 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h1>Spaced Review Queue</h1>
+  {% if queue %}
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Rep</th>
+        <th>Due At</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in queue %}
+      <tr>
+        <td><a href="/rep/{{ row.rep_id }}">{{ row.rep_id }}</a></td>
+        <td>{{ row.next_review }}</td>
+        <td>
+          <div class="button-row">
+            <a class="button" href="/rep/{{ row.rep_id }}">Start Review</a>
+            {% if row.rep_path %}
+            <button class="button" type="button" onclick="openInVSCode('{{ row.rep_path|replace('\\', '\\\\') }}')">Open in VS Code</button>
+            {% endif %}
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No reps are currently due for review.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+﻿{% extends "base.html" %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h1>Solution: {{ rep.kata.title }} | Rep {{ "%02d"|format(rep.rep_number) }}</h1>
+  <pre><code class="language-python">{{ solution_code }}</code></pre>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+{% endblock %}
